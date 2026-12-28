@@ -1,0 +1,15 @@
+{
+  "name": "focus-pomodoro-timer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Фокус — браузерное расширение для мониторинга рабочего времени по технике Pomodoro",
+  "scripts": {
+    "test": "node tests/core.test.js && node tests/background.test.js",
+    "test:core": "node tests/core.test.js",
+    "test:background": "node tests/background.test.js",
+    "icons": "node scripts/generate-icons.js"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

@@ -1,0 +1,15 @@
+# Зависимостей у расширения нет, но на случай локальных инструментов
+node_modules/
+*.log
+npm-debug.log*
+
+# Сборки и архивы
+dist/
+*.zip
+*.crx
+*.xpi
+
+# Системный мусор
+.DS_Store
+Thumbs.db
+desktop.ini

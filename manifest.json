@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Фокус — Pomodoro-таймер",
+  "short_name": "Фокус",
+  "version": "1.0.0",
+  "description": "Pomodoro-таймер и учёт рабочего времени: фокус, перерывы, цель на день, история сессий и экспорт статистики.",
+  "permissions": ["storage", "alarms", "notifications"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["core.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Фокус — Pomodoro-таймер",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "focus-pomodoro@local.extension",
+      "strict_min_version": "115.0"
+    }
+  }
+}

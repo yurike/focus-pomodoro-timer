@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Фокус — Pomodoro-таймер</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body data-mode="work" data-status="idle">
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <img class="brand-mark" src="icons/icon48.png" alt="" width="32" height="32" />
+          <div class="brand-text">
+            <span class="brand-name">Фокус</span>
+            <span class="brand-sub">Pomodoro-таймер</span>
+          </div>
+        </div>
+        <button
+          id="settings-btn"
+          class="icon-btn"
+          type="button"
+          aria-label="Настройки"
+          title="Настройки"
+        >
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.38a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </header>
+
+      <div id="mode-tabs" class="mode-tabs" role="tablist" aria-label="Этап таймера">
+        <button class="mode-tab" type="button" role="tab" data-mode="work" aria-selected="true" title="Фокус">
+          Фокус
+        </button>
+        <button class="mode-tab" type="button" role="tab" data-mode="shortBreak" aria-selected="false" title="Короткий перерыв">
+          Перерыв
+        </button>
+        <button class="mode-tab" type="button" role="tab" data-mode="longBreak" aria-selected="false" title="Длинный перерыв">
+          Длинный
+        </button>
+      </div>
+
+      <main class="timer-area">
+        <div id="ring-wrap" class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ring-track" cx="110" cy="110" r="96" />
+            <circle id="ring-progress" class="ring-progress" cx="110" cy="110" r="96" transform="rotate(-90 110 110)" />
+          </svg>
+          <div class="timer-center">
+            <span id="timer-caption" class="timer-caption">Фокус</span>
+            <span id="timer-display" class="timer-display" role="timer" aria-live="off">25:00</span>
+            <span id="timer-sub" class="timer-sub">Готовы начать?</span>
+          </div>
+        </div>
+
+        <div class="cycle">
+          <span id="cycle-label" class="cycle-label">Цикл 0 из 4</span>
+          <div id="cycle-dots" class="cycle-dots" aria-hidden="true"></div>
+        </div>
+      </main>
+
+      <div class="controls" aria-label="Управление таймером">
+        <button id="reset-btn" class="round-btn" type="button" aria-label="Сбросить этап" title="Сбросить этап">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+
+        <button id="primary-btn" class="primary-btn" type="button">
+          <span id="primary-icon" class="primary-icon" aria-hidden="true"></span>
+          <span id="primary-label">Начать</span>
+        </button>
+
+        <button id="skip-btn" class="round-btn" type="button" aria-label="Пропустить этап" title="Пропустить этап">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 4l10 8-10 8z" />
+            <path d="M19 5v14" />
+          </svg>
+        </button>
+      </div>
+
+      <label class="task-field" for="task-input">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 11l3 3L22 4" />
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+        </svg>
+        <input
+          id="task-input"
+          type="text"
+          name="task"
+          maxlength="80"
+          placeholder="Задача на сессию (необязательно)"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Задача на сессию"
+        />
+      </label>
+
+      <section class="today-card" aria-labelledby="today-title">
+        <div class="today-head">
+          <h2 id="today-title" class="section-title">Сегодня</h2>
+          <button id="report-btn" class="link-btn" type="button">
+            Открыть отчёт
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="today-grid">
+          <div class="stat">
+            <span class="stat-label">Фокус</span>
+            <strong id="today-focus" class="stat-value">0 мин</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Помидоры</span>
+            <strong id="today-pomodoros" class="stat-value">0 / 8</strong>
+            <div id="goal-bar" class="goal-bar" role="progressbar" aria-label="Прогресс цели на день" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="goal-fill" class="goal-fill"></span>
+            </div>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Перерывы</span>
+            <strong id="today-breaks" class="stat-value">0 мин</strong>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <dialog id="settings-dialog" class="settings-dialog" aria-labelledby="settings-title">
+      <form id="settings-form" class="settings-form">
+        <div class="dialog-head">
+          <div>
+            <h2 id="settings-title">Настройки</h2>
+            <p>Подстройте ритм под себя</p>
+          </div>
+          <button id="settings-close" class="icon-btn icon-btn--small" type="button" aria-label="Закрыть настройки">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="dialog-body">
+          <fieldset class="form-section">
+            <legend>Длительность, минут</legend>
+            <div class="form-grid">
+              <label class="field">
+                <span>Фокус</span>
+                <input id="set-work" name="workMinutes" type="number" min="1" max="120" step="1" inputmode="numeric" required />
+              </label>
+              <label class="field">
+                <span>Короткий перерыв</span>
+                <input id="set-short-break" name="shortBreakMinutes" type="number" min="1" max="60" step="1" inputmode="numeric" required />
+              </label>
+              <label class="field">
+                <span>Длинный перерыв</span>
+                <input id="set-long-break" name="longBreakMinutes" type="number" min="1" max="120" step="1" inputmode="numeric" required />
+              </label>
+              <label class="field">
+                <span>Перерыв каждые</span>
+                <div class="input-suffix">
+                  <input id="set-interval" name="longBreakInterval" type="number" min="2" max="12" step="1" inputmode="numeric" required />
+                  <span>помидоров</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Цель на день</legend>
+            <div class="form-grid">
+              <label class="field">
+                <span>Помидоров в день</span>
+                <input id="set-goal" name="dailyGoal" type="number" min="1" max="24" step="1" inputmode="numeric" required />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend>Автоматизация</legend>
+            <div class="switch-list">
+              <label class="switch-row">
+                <span>Автоматически начинать перерывы</span>
+                <input id="set-auto-breaks" name="autoStartBreaks" type="checkbox" />
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+              <label class="switch-row">
+                <span>Автоматически начинать работу</span>
+                <input id="set-auto-work" name="autoStartWork" type="checkbox" />
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+              <label class="switch-row">
+                <span>Уведомления о завершении этапа</span>
+                <input id="set-notifications" name="notifications" type="checkbox" />
+                <span class="switch-ui" aria-hidden="true"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p class="settings-note">
+            Новые длительности применятся со следующего этапа. Если таймер ещё не запущен,
+            текущий этап обновится сразу.
+          </p>
+          <p id="settings-error" class="settings-error" role="alert" hidden></p>
+        </div>
+
+        <div class="dialog-foot">
+          <button id="settings-defaults" class="text-btn" type="button">Сбросить</button>
+          <div class="dialog-actions">
+            <button id="settings-cancel" class="ghost-btn" type="button">Отмена</button>
+            <button id="save-settings-btn" class="save-btn" type="submit">Сохранить</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="core.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
