@@ -211,6 +211,9 @@ if (typeof importScripts === 'function' && typeof globalThis.PomodoroCore === 'u
           iconUrl: chrome.runtime.getURL('icons/icon128.png'),
           title: title,
           message: message,
+          // Системный звук уведомления (вариант 2): не подавляем звук ОС.
+          // Если звук нужен отдельно от уведомлений или свой сигнал — понадобится offscreen-документ.
+          silent: false,
           priority: 2,
         },
         function () {

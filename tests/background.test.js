@@ -426,6 +426,7 @@ test('будильник завершает помидор, показывает
   }, 'уведомление о завершении');
   const notification = h.notifications[0];
   assert.strictEqual(notification.options.type, 'basic');
+  assert.strictEqual(notification.options.silent, false);
   assert.strictEqual(notification.options.title, 'Помидор завершён!');
   assert.strictEqual(notification.options.message, 'Пора на короткий перерыв — 5 мин.');
   assert.strictEqual(
@@ -482,6 +483,7 @@ test('автозапуск этапов, поздний тик и уведомл
   assert.strictEqual(h.badge.title, 'Короткий перерыв · 05:00');
   assert.strictEqual(h.notifications[0].options.title, 'Помидор завершён!');
   assert.strictEqual(h.notifications[0].options.message, 'Начат короткий перерыв — 5 мин.');
+  assert.strictEqual(h.notifications[0].options.silent, false);
 
   // Короткий перерыв заканчивается — автоматически стартует работа.
   h.setNow(NOW + 35 * MIN);
@@ -549,6 +551,9 @@ test('автозапуск этапов, поздний тик и уведомл
   assert.strictEqual(stored.stats.days[Core.dateKey(NOW)].completed, 2);
   assert.strictEqual(h.notifications[3].options.title, 'Длинный перерыв окончен');
   assert.strictEqual(h.notifications[3].options.message, 'Начата работа — 25 мин.');
+  [0, 1, 2, 3].forEach(function (index) {
+    assert.strictEqual(h.notifications[index].options.silent, false);
+  });
 });
 
 test('при выключенных уведомлениях этап завершается без всплывающих окон', async function () {
